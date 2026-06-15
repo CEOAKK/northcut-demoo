@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>North Cut Barbershop – Præcision. Stil. Kvalitet.</title>
+  <meta name="description" content="North Cut Barbershop tilbyder professionel herreklipning i hjertet af byen. Specialister i fades, skæg og klassiske klip. Book din tid online." />
+  <meta property="og:title" content="North Cut Barbershop – Præcision. Stil. Kvalitet." />
+  <meta property="og:description" content="Professionel herreklipning i hjertet af byen. Book din tid online." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&q=80" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:    #0a0a0a;
+      --deep:     #111111;
+      --dark:     #1a1a1a;
+      --mid:      #2a2a2a;
+      --surface:  #1e1e1e;
+      --muted:    #5a5a5a;
+      --light:    #c8c8c8;
+      --white:    #f5f5f5;
+      --gold:     #c9a84c;
+      --gold-lt:  #e2c070;
+      --gold-dk:  #a07830;
+      --radius:   2px;
+      --trans:    0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 4rem;
+      transition: background var(--trans), backdrop-filter var(--trans), padding var(--trans);
+    }
+    nav.scrolled {
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(14px);
+      padding: 1rem 4rem;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--light);
+      text-decoration: none;
+      transition: color var(--trans);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-book {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--gold);
+      border: none;
+      padding: 0.65rem 1.6rem;
+      cursor: pointer;
+      transition: background var(--trans), transform var(--trans);
+    }
+    .nav-book:hover { background: var(--gold-lt); transform: translateY(-1px); }
+
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 1.5px;
+      background: var(--white);
+      transition: var(--trans);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 850;
+      background: rgba(10,10,10,0.97);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      text-decoration: none;
+      transition: color var(--trans);
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-book {
+      margin-top: 1rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--gold);
+      border: none;
+      padding: 0.9rem 2.2rem;
+      cursor: pointer;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      height: 100dvh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1800&q=90&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center 30%;
+      transform: scale(1.06);
+      animation: heroZoom 16s ease-out forwards;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.06); }
+      to   { transform: scale(1.0); }
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(10,10,10,0.55) 0%,
+        rgba(10,10,10,0.35) 40%,
+        rgba(10,10,10,0.8) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      text-align: center;
+      padding: 0 1.5rem;
+      animation: heroFade 1.6s ease-out both;
+    }
+    @keyframes heroFade {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      margin-bottom: 1.4rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-lt);
+    }
+    .hero-sub {
+      font-size: 0.85rem;
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 3rem;
+    }
+    .hero-cta {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--gold);
+      border: none;
+      padding: 1.1rem 3rem;
+      cursor: pointer;
+      transition: background var(--trans), transform var(--trans), box-shadow var(--trans);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-cta::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.12);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .hero-cta:hover { background: var(--gold-lt); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.3); }
+    .hero-cta:hover::after { opacity: 1; }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.5;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+    .hero-scroll span {
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--light);
+    }
+    .scroll-line {
+      width: 1px; height: 45px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    @keyframes pulse { 0%,100%{opacity:0.35} 50%{opacity:0.65} }
+
+    /* ── SHARED SECTION STYLES ── */
+    section { padding: 8rem 4rem; }
+    .section-eyebrow {
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--gold-lt); }
+    .gold-line {
+      width: 50px; height: 1px;
+      background: var(--gold);
+      margin-bottom: 2.5rem;
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--deep); }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap img {
+      width: 100%;
+      height: 600px;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%);
+      transition: filter var(--trans);
+    }
+    .about-img-wrap:hover img { filter: grayscale(0%); }
+    .about-img-badge {
+      position: absolute;
+      bottom: -2rem;
+      right: -2rem;
+      width: 120px; height: 120px;
+      background: var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-img-badge strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: var(--black);
+      line-height: 1;
+    }
+    .about-img-badge span {
+      font-size: 0.5rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+    .about-text p {
+      font-size: 0.9rem;
+      color: var(--light);
+      margin-bottom: 1.3rem;
+    }
+    .about-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 2.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--mid);
+    }
+    .about-stat strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .about-stat span {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── BARBERS ── */
+    #barbers { background: var(--black); }
+    .barbers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 4rem;
+    }
+    .barber-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .barber-card img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94), filter var(--trans);
+      filter: grayscale(30%);
+    }
+    .barber-card:hover img { transform: scale(1.04); filter: grayscale(0%); }
+    .barber-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 2.5rem;
+      background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, transparent 100%);
+      transform: translateY(20px);
+      transition: transform var(--trans);
+    }
+    .barber-card:hover .barber-info { transform: translateY(0); }
+    .barber-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--white);
+    }
+    .barber-role {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .barber-bio {
+      font-size: 0.8rem;
+      color: var(--light);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s 0.1s, transform 0.4s 0.1s;
+    }
+    .barber-card:hover .barber-bio { opacity: 1; transform: translateY(0); }
+
+    /* ── SERVICES ── */
+    #services { background: var(--surface); }
+    .services-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 4rem;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+    }
+    .service-item {
+      background: var(--dark);
+      padding: 2.5rem;
+      transition: background var(--trans);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-item::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .service-item:hover::before { width: 100%; }
+    .service-item:hover { background: var(--mid); }
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: rgba(201,168,76,0.12);
+      line-height: 1;
+      margin-bottom: 1rem;
+      transition: color var(--trans);
+    }
+    .service-item:hover .service-num { color: rgba(201,168,76,0.25); }
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+    .service-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── PRICING ── */
+    #pricing { background: var(--black); }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .price-card {
+      background: var(--deep);
+      border: 1px solid var(--mid);
+      padding: 2.5rem 2rem;
+      position: relative;
+      transition: border-color var(--trans), transform var(--trans);
+      text-align: center;
+    }
+    .price-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .price-card.featured {
+      border-color: var(--gold);
+      background: var(--dark);
+    }
+    .price-card.featured::before {
+      content: 'POPULÆR';
+      position: absolute;
+      top: -1px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.55rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      padding: 0.3rem 1rem;
+    }
+    .price-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .price-desc {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .price-amount {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .price-amount span {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--muted);
+      vertical-align: super;
+    }
+    .price-duration {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+    .price-book {
+      margin-top: 2rem;
+      width: 100%;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: transparent;
+      border: 1px solid var(--gold);
+      padding: 0.75rem;
+      cursor: pointer;
+      transition: background var(--trans), color var(--trans);
+    }
+    .price-book:hover { background: var(--gold); color: var(--black); }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--deep); padding-bottom: 6rem; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      gap: 6px;
+      margin-top: 3.5rem;
+    }
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(5) { grid-column: span 2; }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94), filter var(--trans);
+      filter: grayscale(20%);
+    }
+    .gallery-item:hover img { transform: scale(1.06); filter: grayscale(0%); }
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(201,168,76,0);
+      transition: background 0.4s;
+    }
+    .gallery-item:hover::after { background: rgba(201,168,76,0.05); }
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--black); }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+    .review-card {
+      background: var(--deep);
+      border: 1px solid var(--mid);
+      padding: 2.5rem;
+      transition: border-color var(--trans);
+    }
+    .review-card:hover { border-color: rgba(201,168,76,0.3); }
+    .review-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 1.2rem;
+    }
+    .review-stars span { color: var(--gold); font-size: 0.85rem; }
+    .review-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--light);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .review-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .review-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .review-date {
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--surface); }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .contact-info-item {
+      display: flex;
+      gap: 1.5rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--mid);
+    }
+    .contact-info-item:first-of-type { padding-top: 0; }
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: var(--dark);
+      border: 1px solid var(--mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+    .contact-label {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+    .contact-val {
+      font-size: 0.9rem;
+      color: var(--light);
+      line-height: 1.6;
+    }
+    .contact-val a { color: inherit; text-decoration: none; }
+    .contact-val a:hover { color: var(--gold); }
+    .hours-grid {
+      margin-top: 3rem;
+    }
+    .hours-title {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--mid);
+    }
+    .hours-day {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+    .hours-time {
+      font-size: 0.78rem;
+      color: var(--white);
+      font-weight: 500;
+    }
+    .hours-time.closed { color: var(--muted); }
+    .contact-cta-wrap {
+      margin-top: 3rem;
+    }
+    .contact-cta-wrap p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .contact-cta {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--gold);
+      border: none;
+      padding: 1rem 2.5rem;
+      cursor: pointer;
+      transition: background var(--trans);
+    }
+    .contact-cta:hover { background: var(--gold-lt); }
+    .contact-map {
+      width: 100%;
+      height: 480px;
+      background: var(--dark);
+      border: 1px solid var(--mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-map img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.5;
+      filter: grayscale(80%) sepia(20%);
+    }
+    .map-pin {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .map-pin-dot {
+      width: 18px; height: 18px;
+      background: var(--gold);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      box-shadow: 0 0 20px rgba(201,168,76,0.5);
+    }
+    .map-pin-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      background: var(--black);
+      color: var(--gold);
+      padding: 0.3rem 0.7rem;
+      white-space: nowrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--mid);
+      padding: 4rem;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+    }
+    .footer-brand {}
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-tagline {
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 240px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.8rem;
+    }
+    .footer-social a {
+      width: 36px; height: 36px;
+      border: 1px solid var(--mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-decoration: none;
+      transition: border-color var(--trans), color var(--trans);
+    }
+    .footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-col-title {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+    .footer-col ul a {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color var(--trans);
+    }
+    .footer-col ul a:hover { color: var(--white); }
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 3rem auto 0;
+      padding-top: 2rem;
+      border-top: 1px solid var(--mid);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copy {
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .footer-gold-line {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      max-width: 1280px;
+      margin: 0 auto 3rem;
+      opacity: 0.4;
+    }
+
+    /* ── MODAL (Cal.com) ── */
+    #cal-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+    #cal-modal.open { display: flex; }
+    .cal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      backdrop-filter: blur(8px);
+    }
+    .cal-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 900px;
+      max-height: 90dvh;
+      background: var(--deep);
+      border: 1px solid var(--mid);
+      display: flex;
+      flex-direction: column;
+      margin: 1rem;
+    }
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 1.8rem;
+      border-bottom: 1px solid var(--mid);
+      flex-shrink: 0;
+    }
+    .cal-header-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--white);
+    }
+    .cal-close {
+      width: 36px; height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: 1px solid var(--mid);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1rem;
+      transition: border-color var(--trans), color var(--trans);
+    }
+    .cal-close:hover { border-color: var(--gold); color: var(--gold); }
+    #cal-iframe {
+      flex: 1;
+      width: 100%;
+      min-height: 600px;
+      border: none;
+      display: block;
+      background: var(--deep);
+    }
+
+    /* ── FADE-IN ANIMATION ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .gallery-grid { grid-template-columns: repeat(2,1fr); }
+      .gallery-item:nth-child(1) { grid-column: span 2; }
+      .gallery-item:nth-child(5) { grid-column: span 1; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 3rem; }
+      .reviews-grid { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media (max-width: 860px) {
+      nav { padding: 1.2rem 2rem; }
+      nav.scrolled { padding: 0.9rem 2rem; }
+      .nav-links, .nav-book { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 5rem 2rem; }
+      .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img-badge { right: 1rem; }
+      .barbers-grid { grid-template-columns: 1fr; }
+      .barber-card img { height: 420px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:nth-child(1) { grid-column: span 2; }
+      .gallery-item:nth-child(5) { grid-column: span 2; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      footer { padding: 3rem 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .contact-map { height: 280px; }
+    }
+
+    @media (max-width: 540px) {
+      .hero-title { font-size: 2.6rem; }
+      .about-stats { flex-direction: column; gap: 1.5rem; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:nth-child(1),
+      .gallery-item:nth-child(5) { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="navbar">
+  <a class="nav-logo" href="#hero">North <span>Cut</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Om Os</a></li>
+    <li><a href="#barbers">Barbers</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Priser</a></li>
+    <li><a href="#gallery">Galleri</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+  </ul>
+  <button class="nav-book" onclick="openCal()">Book Nu</button>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ MOBILE MENU ══ -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">Om Os</a>
+  <a href="#barbers" onclick="closeMobile()">Barbers</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#pricing" onclick="closeMobile()">Priser</a>
+  <a href="#gallery" onclick="closeMobile()">Galleri</a>
+  <a href="#contact" onclick="closeMobile()">Kontakt</a>
+  <button class="mobile-book" onclick="closeMobile(); openCal()">Book Nu</button>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">North Cut Barbershop &nbsp;·&nbsp; Est. 2018</p>
+    <h1 class="hero-title">Præcision.<br><em>Stil.</em><br>Kvalitet.</h1>
+    <p class="hero-sub">Professionel herreklipning i hjertet af byen</p>
+    <button class="hero-cta" onclick="openCal()">Book Din Tid</button>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-img-wrap fade-in">
+        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&q=85&auto=format&fit=crop" alt="North Cut Barbershop interior" loading="lazy" />
+        <div class="about-img-badge">
+          <strong>6+</strong>
+          <span>Års erfaring</span>
+        </div>
+      </div>
+      <div class="about-text fade-in">
+        <p class="section-eyebrow">Om Os</p>
+        <h2 class="section-title">Håndværk<br>møder <em>stil</em></h2>
+        <div class="gold-line"></div>
+        <p>North Cut Barbershop blev grundlagt med én vision: at bringe den klassiske barbertradition ind i det moderne. Vi er mere end en frisør – vi er et sted, hvor hvert klip udføres med omsorg, præcision og stolthed.</p>
+        <p>I vores stille og eksklusivt indrettede lokaler lader du hverdagens støj glide i baggrunden. Her handler det om dig – om det rigtige klip, den perfekte fade, og en oplevelse der gør dig klar til at møde verden med selvtillid.</p>
+        <p>Vores barbers er håndplukkede for deres talent og passion. De holder sig konstant opdateret med de nyeste teknikker, men respekterer samtidig det klassiske håndværk der er fundamentet for alt godt frisørarbejde.</p>
+        <div class="about-stats">
+          <div class="about-stat">
+            <strong>2K+</strong>
+            <span>Tilfredse kunder</span>
+          </div>
+          <div class="about-stat">
+            <strong>6+</strong>
+            <span>Års erfaring</span>
+          </div>
+          <div class="about-stat">
+            <strong>2</strong>
+            <span>Ekspert barbers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BARBERS ══ -->
+<section id="barbers">
+  <div class="container">
+    <div style="text-align:center;" class="fade-in">
+      <p class="section-eyebrow">Vores Team</p>
+      <h2 class="section-title">Mød <em>barbers</em></h2>
+      <div class="gold-line" style="margin:0 auto 1rem;"></div>
+    </div>
+    <div class="barbers-grid">
+      <div class="barber-card fade-in">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=700&q=85&auto=format&fit=crop&crop=faces" alt="Zen – Barber" loading="lazy" />
+        <div class="barber-info">
+          <p class="barber-role">Senior Barber</p>
+          <h3 class="barber-name">ZEN</h3>
+          <p class="barber-bio">Specialist i fades og moderne herreklip. Med øje for detaljer og en urokkelig ro skaber Zen præcise klip der holder formen lang tid.</p>
+        </div>
+      </div>
+      <div class="barber-card fade-in">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=700&q=85&auto=format&fit=crop&crop=faces" alt="Issa – Barber" loading="lazy" />
+        <div class="barber-info">
+          <p class="barber-role">Senior Barber</p>
+          <h3 class="barber-name">ISSA</h3>
+          <p class="barber-bio">Specialist i skæg og klassiske klip. Issa mestrer kunsten at forme det perfekte skæg og arbejder med passion for den klassiske tradition.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <div class="container">
+    <div class="services-header fade-in">
+      <div>
+        <p class="section-eyebrow">Vores Ydelser</p>
+        <h2 class="section-title">Premium <em>services</em></h2>
+        <div class="gold-line"></div>
+      </div>
+    </div>
+    <div class="services-grid">
+      <div class="service-item fade-in">
+        <div class="service-num">01</div>
+        <h3 class="service-name">Herreklipning</h3>
+        <p class="service-desc">Den klassiske herreklipning med moderne fortolkning. Vask, klip og finish inkluderet.</p>
+      </div>
+      <div class="service-item fade-in">
+        <div class="service-num">02</div>
+        <h3 class="service-name">Skin Fade</h3>
+        <p class="service-desc">Præcis skin fade teknik med gradvis overgang. Vores specialitet – skabt til perfektionisten.</p>
+      </div>
+      <div class="service-item fade-in">
+        <div class="service-num">03</div>
+        <h3 class="service-name">Skægtrimning</h3>
+        <p class="service-desc">Professionel skægtrimning og formning. Varm barbering med håndklæde inkluderet.</p>
+      </div>
+      <div class="service-item fade-in">
+        <div class="service-num">04</div>
+        <h3 class="service-name">Herreklip + Skæg</h3>
+        <p class="service-desc">Den komplette pakke. Klip og skægtrimning i én session – vores mest populære kombination.</p>
+      </div>
+      <div class="service-item fade-in">
+        <div class="service-num">05</div>
+        <h3 class="service-name">Børneklip</h3>
+        <p class="service-desc">Klip til de mindste i et roligt og trygt miljø. For børn op til 12 år.</p>
+      </div>
+      <div class="service-item fade-in" style="display:flex;align-items:center;justify-content:center;text-align:center;min-height:160px;flex-direction:column;gap:1rem;">
+        <p style="font-size:0.75rem;color:var(--muted);letter-spacing:0.1em;">Ikke sikker på hvad du har brug for?</p>
+        <button onclick="openCal()" style="font-size:0.62rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);background:transparent;border:1px solid rgba(201,168,76,0.4);padding:0.7rem 1.6rem;cursor:pointer;transition:all 0.3s;">Book Konsultation</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRICING ══ -->
+<section id="pricing">
+  <div class="container">
+    <div style="text-align:center;" class="fade-in">
+      <p class="section-eyebrow">Priser</p>
+      <h2 class="section-title">Transparent <em>prissætning</em></h2>
+      <div class="gold-line" style="margin:0 auto 1rem;"></div>
+      <p style="font-size:0.82rem;color:var(--muted);max-width:480px;margin:0 auto;">Alle priser inkluderer vask og finish. Ingen skjulte gebyrer.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card fade-in">
+        <h3 class="price-name">Herreklipning</h3>
+        <p class="price-desc">Klassisk klip med vask og styling</p>
+        <div class="price-amount"><span>kr</span> 280</div>
+        <p class="price-duration">Ca. 30 min</p>
+        <button class="price-book" onclick="openCal()">Book Nu</button>
+      </div>
+      <div class="price-card featured fade-in">
+        <h3 class="price-name">Skin Fade</h3>
+        <p class="price-desc">Præcis fade med konturering</p>
+        <div class="price-amount"><span>kr</span> 350</div>
+        <p class="price-duration">Ca. 45 min</p>
+        <button class="price-book" onclick="openCal()">Book Nu</button>
+      </div>
+      <div class="price-card fade-in">
+        <h3 class="price-name">Skægtrimning</h3>
+        <p class="price-desc">Trimning + varm barbering</p>
+        <div class="price-amount"><span>kr</span> 200</div>
+        <p class="price-duration">Ca. 20 min</p>
+        <button class="price-book" onclick="openCal()">Book Nu</button>
+      </div>
+      <div class="price-card fade-in">
+        <h3 class="price-name">Klip + Skæg</h3>
+        <p class="price-desc">Den komplette oplevelse</p>
+        <div class="price-amount"><span>kr</span> 450</div>
+        <p class="price-duration">Ca. 60 min</p>
+        <button class="price-book" onclick="openCal()">Book Nu</button>
+      </div>
+      <div class="price-card fade-in">
+        <h3 class="price-name">Børneklip</h3>
+        <p class="price-desc">For børn op til 12 år</p>
+        <div class="price-amount"><span>kr</span> 180</div>
+        <p class="price-duration">Ca. 25 min</p>
+        <button class="price-book" onclick="openCal()">Book Nu</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<section id="gallery">
+  <div class="container">
+    <div class="fade-in" style="text-align:center;margin-bottom:0.5rem;">
+      <p class="section-eyebrow">Vores Arbejde</p>
+      <h2 class="section-title">Præcision i <em>hvert klip</em></h2>
+      <div class="gold-line" style="margin:0 auto;"></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=85&auto=format&fit=crop" alt="Barbershop" loading="lazy" />
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&q=85&auto=format&fit=crop" alt="Klip" loading="lazy" />
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=85&auto=format&fit=crop&crop=top" alt="Barber" loading="lazy" />
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=85&auto=format&fit=crop" alt="Fade" loading="lazy" />
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=900&q=85&auto=format&fit=crop&crop=face" alt="Skæg" loading="lazy" />
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=85&auto=format&fit=crop" alt="Barbershop stol" loading="lazy" />
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1534297635766-a262cdcb8ee4?w=600&q=85&auto=format&fit=crop" alt="Barberkniv" loading="lazy" />
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=600&q=85&auto=format&fit=crop" alt="Herreklip" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ REVIEWS ══ -->
+<section id="reviews">
+  <div class="container">
+    <div class="fade-in" style="text-align:center;">
+      <p class="section-eyebrow">Anmeldelser</p>
+      <h2 class="section-title">Hvad vores kunder <em>siger</em></h2>
+      <div class="gold-line" style="margin:0 auto 1rem;"></div>
+      <p style="font-size:0.82rem;color:var(--muted);">Baseret på 200+ anmeldelser &nbsp;·&nbsp; ★ 4.9 / 5</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-in">
+        <div class="review-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text">"Bedste fade jeg nogensinde har fået. Zen er en kunstner med clipperen – resultatet holdt sig skarpt i uger."</p>
+        <div class="review-author">
+          <div class="review-avatar">M</div>
+          <div>
+            <p class="review-name">Marcus H.</p>
+            <p class="review-date">For 2 uger siden</p>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text">"North Cut er simpelthen klassen over de fleste. Stemningen, servicen og resultatet er i en klasse for sig. Jeg vender tilbage hver gang."</p>
+        <div class="review-author">
+          <div class="review-avatar">A</div>
+          <div>
+            <p class="review-name">Andreas B.</p>
+            <p class="review-date">For 1 måned siden</p>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text">"Issa formede mit skæg perfekt. Første gang nogensinde jeg er helt tilfreds. Allerede booket næste tid."</p>
+        <div class="review-author">
+          <div class="review-avatar">K</div>
+          <div>
+            <p class="review-name">Kasper L.</p>
+            <p class="review-date">For 3 uger siden</p>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text">"Tog min søn med for første gang. Han syntes det var fedt og sidder stadig og kigger på sit klip i spejlet. Vi er faste kunder nu."</p>
+        <div class="review-author">
+          <div class="review-avatar">T</div>
+          <div>
+            <p class="review-name">Thomas R.</p>
+            <p class="review-date">For 1 uge siden</p>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text">"Utrolig atmosfære og professionelle folk. Man mærker at de tager deres fag seriøst. Klip + skæg pakken er pengene mere end værd."</p>
+        <div class="review-author">
+          <div class="review-avatar">S</div>
+          <div>
+            <p class="review-name">Sofus E.</p>
+            <p class="review-date">For 2 måneder siden</p>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text">"Booker altid online – super nemt. Og resultatet er konsistent perfekt uanset hvem af dem der klipper. North Cut er simpelthen mit go-to."</p>
+        <div class="review-author">
+          <div class="review-avatar">N</div>
+          <div>
+            <p class="review-name">Nicolai D.</p>
+            <p class="review-date">For 5 dage siden</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="fade-in">
+        <p class="section-eyebrow">Kontakt</p>
+        <h2 class="section-title">Find <em>os</em></h2>
+        <div class="gold-line"></div>
+        <div class="contact-info-item">
+          <div class="contact-icon">✆</div>
+          <div>
+            <p class="contact-label">Telefon</p>
+            <p class="contact-val"><a href="tel:+4512345678">+45 12 34 56 78</a></p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">✉</div>
+          <div>
+            <p class="contact-label">Email</p>
+            <p class="contact-val"><a href="mailto:info@northcut.dk">info@northcut.dk</a></p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">◎</div>
+          <div>
+            <p class="contact-label">Adresse</p>
+            <p class="contact-val">Bredgade 42, 1. sal<br>1260 København K</p>
+          </div>
+        </div>
+        <div class="hours-grid">
+          <p class="hours-title">Åbningstider</p>
+          <div class="hours-row">
+            <span class="hours-day">Mandag – Fredag</span>
+            <span class="hours-time">09:00 – 18:00</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Lørdag</span>
+            <span class="hours-time">10:00 – 16:00</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Søndag</span>
+            <span class="hours-time closed">Lukket</span>
+          </div>
+        </div>
+        <div class="contact-cta-wrap">
+          <p>Book din tid online – hurtigt og nemt. Ingen ventetid i telefonen.</p>
+          <button class="contact-cta" onclick="openCal()">Book Din Tid Nu</button>
+        </div>
+      </div>
+      <div class="contact-map fade-in">
+        <img src="https://images.unsplash.com/photo-1548438294-1ad5d5f4f063?w=900&q=80&auto=format&fit=crop" alt="Kort" loading="lazy" />
+        <div class="map-pin">
+          <div class="map-pin-dot"></div>
+          <div class="map-pin-label">North Cut</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-gold-line"></div>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">North <span>Cut</span></div>
+      <p class="footer-tagline">Præcision. Stil. Kvalitet. Vi er dedikeret til at levere den ultimative barbershop oplevelse i hjertet af København.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">ig</a>
+        <a href="#" aria-label="Facebook">fb</a>
+        <a href="#" aria-label="TikTok">tt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Navigation</p>
+      <ul>
+        <li><a href="#about">Om Os</a></li>
+        <li><a href="#barbers">Barbers</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Priser</a></li>
+        <li><a href="#gallery">Galleri</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Services</p>
+      <ul>
+        <li><a href="#services">Herreklipning</a></li>
+        <li><a href="#services">Skin Fade</a></li>
+        <li><a href="#services">Skægtrimning</a></li>
+        <li><a href="#services">Klip + Skæg</a></li>
+        <li><a href="#services">Børneklip</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Åbningstider</p>
+      <ul>
+        <li><a href="#contact">Man–Fre: 09–18</a></li>
+        <li><a href="#contact">Lørdag: 10–16</a></li>
+        <li><a href="#contact">Søndag: Lukket</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2024 North Cut Barbershop. Alle rettigheder forbeholdes.</p>
+    <p class="footer-copy" style="color:rgba(201,168,76,0.4);font-size:0.6rem;letter-spacing:0.15em;">PRÆCISION · STIL · KVALITET</p>
+  </div>
+</footer>
+
+<!-- ══ CAL.COM MODAL ══ -->
+<div id="cal-modal" role="dialog" aria-modal="true" aria-label="Book tid">
+  <div class="cal-backdrop" onclick="closeCal()"></div>
+  <div class="cal-container">
+    <div class="cal-header">
+      <span class="cal-header-title">Book Din Tid &nbsp;·&nbsp; <span style="color:var(--gold);font-size:0.9rem;">North Cut Barbershop</span></span>
+      <button class="cal-close" onclick="closeCal()" aria-label="Luk">✕</button>
+    </div>
+    <iframe
+      id="cal-iframe"
+      src=""
+      title="Book tid hos North Cut Barbershop"
+      loading="lazy"
+    ></iframe>
+  </div>
+</div>
+
+<script>
+  // ── NAV SCROLL ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── HAMBURGER ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── FADE-IN OBSERVER ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── CAL.COM MODAL ──
+  const CAL_URL = 'https://cal.com/ali-khafaji-4qu43e/fade?embed=true&theme=dark';
+  const calModal = document.getElementById('cal-modal');
+  const calIframe = document.getElementById('cal-iframe');
+  let calLoaded = false;
+
+  function openCal() {
+    if (!calLoaded) {
+      calIframe.src = CAL_URL;
+      calLoaded = true;
+    }
+    calModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCal() {
+    calModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeCal(); closeMobile(); }
+  });
+
+  // ── REDUCED MOTION ──
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+  }
+</script>
+</body>
+</html>
